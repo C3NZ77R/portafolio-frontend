@@ -29,12 +29,7 @@ import { toast } from "sonner";
 
 export default function Home() {
   const [activeFilter, setActiveFilter] = useState("All");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: ""
-  });
+
 
   const stats = [
     { label: "Experiencia", value: "5+" },
@@ -114,11 +109,7 @@ export default function Home() {
     ? projects 
     : projects.filter(p => p.category === activeFilter);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast.success("Mensaje enviado correctamente");
-    setFormData({ name: "", email: "", subject: "", message: "" });
-  };
+
 
   return (
     <div className="min-h-screen bg-background">
@@ -343,70 +334,101 @@ export default function Home() {
       {/* Contact Section */}
       <section id="contact" className="py-20 lg:py-32">
         <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Contactame</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              ¿Tienes un proyecto en mente? No dudes en contactarme. Estoy disponible para nuevas oportunidades.
-            </p>
-          </div>
-
           <div className="max-w-2xl mx-auto">
-            <Card className="bg-card border-border p-8">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium">Nombre</label>
-                    <Input 
-                      placeholder="Tu nombre"
-                      value={formData.name}
-                      onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      required
-                      className="bg-secondary border-border"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium">Email</label>
-                    <Input 
-                      type="email"
-                      placeholder="tu@email.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      required
-                      className="bg-secondary border-border"
-                    />
-                  </div>
+            <style>{`
+              @keyframes neon-border-rotate {
+                0% {
+                  background: linear-gradient(90deg, #FF10F0 0%, transparent 50%, transparent 100%);
+                  background-position: 0% center;
+                }
+                25% {
+                  background: linear-gradient(180deg, #FF10F0 0%, transparent 50%, transparent 100%);
+                  background-position: 0% center;
+                }
+                50% {
+                  background: linear-gradient(270deg, #FF10F0 0%, transparent 50%, transparent 100%);
+                  background-position: 0% center;
+                }
+                75% {
+                  background: linear-gradient(0deg, #FF10F0 0%, transparent 50%, transparent 100%);
+                  background-position: 0% center;
+                }
+                100% {
+                  background: linear-gradient(90deg, #FF10F0 0%, transparent 50%, transparent 100%);
+                  background-position: 0% center;
+                }
+              }
+              
+              .contact-card-glow {
+                position: relative;
+                background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+                            linear-gradient(90deg, transparent, #FF10F0, transparent) border-box;
+                border: 2px solid transparent;
+                transition: all 0.3s ease;
+              }
+              
+              .contact-card-glow:hover {
+                animation: neon-border-rotate 3s linear infinite;
+                box-shadow: 0 0 20px rgba(255, 16, 240, 0.5),
+                            inset 0 0 20px rgba(255, 16, 240, 0.1);
+              }
+              
+              .contact-card-glow:hover::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: conic-gradient(from 0deg, #FF10F0, transparent);
+                border-radius: inherit;
+                opacity: 0.5;
+                animation: neon-border-rotate 3s linear infinite;
+                z-index: -1;
+              }
+            `}</style>
+            
+            <div className="contact-card-glow rounded-lg p-12 bg-card border-2 border-primary/20 hover:border-primary/40 transition-all duration-300">
+              <div className="flex flex-col items-center justify-center space-y-8">
+                <h2 className="text-4xl lg:text-5xl font-bold text-center">Contactame</h2>
+                
+                <div className="flex gap-8">
+                  <Button 
+                    size="icon"
+                    className="w-16 h-16 rounded-full bg-primary/10 hover:bg-primary hover:text-primary-foreground border-2 border-primary/50 hover:border-primary transition-all duration-300 neon-glow-hover"
+                    asChild
+                  >
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                      <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                      </svg>
+                    </a>
+                  </Button>
+                  
+                  <Button 
+                    size="icon"
+                    className="w-16 h-16 rounded-full bg-primary/10 hover:bg-primary hover:text-primary-foreground border-2 border-primary/50 hover:border-primary transition-all duration-300 neon-glow-hover"
+                    asChild
+                  >
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                      <Github className="w-8 h-8" />
+                    </a>
+                  </Button>
+                  
+                  <Button 
+                    size="icon"
+                    className="w-16 h-16 rounded-full bg-primary/10 hover:bg-primary hover:text-primary-foreground border-2 border-primary/50 hover:border-primary transition-all duration-300 neon-glow-hover"
+                    asChild
+                  >
+                    <a href="https://telegram.me" target="_blank" rel="noopener noreferrer">
+                      <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295-.042 0-.084 0-.126-.01l.214-3.03 5.514-4.98c.24-.216-.054-.336-.373-.12L6.8 13.65l-2.992-.924c-.648-.204-.66-.648.136-.96l11.708-4.514c.54-.216 1.012.132.84.996z"/>
+                      </svg>
+                    </a>
+                  </Button>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Asunto</label>
-                  <Input 
-                    placeholder="Asunto del mensaje"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({...formData, subject: e.target.value})}
-                    required
-                    className="bg-secondary border-border"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Mensaje</label>
-                  <Textarea 
-                    placeholder="Escribe tu mensaje aquí..."
-                    rows={6}
-                    value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    required
-                    className="bg-secondary border-border resize-none"
-                  />
-                </div>
-                <Button 
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground neon-glow-hover"
-                >
-                  <Send className="mr-2 h-5 w-5" />
-                  Send Message
-                </Button>
-              </form>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </section>

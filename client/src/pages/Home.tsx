@@ -1,168 +1,338 @@
 /**
- * Neo-Brutalist Portfolio Design
- * - Thick black borders (4-6px)
- * - Hard drop shadows (8px offset, no blur)
- * - High contrast colors: yellow (#FFE500), lime (#BFFF00), magenta (#FF006E)
- * - Asymmetric grid layout with overlapping elements
- * - Space Grotesk for headings, IBM Plex Sans for body, JetBrains Mono for tech tags
+ * Dark Portfolio Design with Neon Pink Theme
+ * - Dark background (#0a0a0a)
+ * - Neon pink primary color (#FF10F0)
+ * - Modern card-based layout
+ * - Smooth animations and hover effects
  */
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Github, Linkedin, Mail, ExternalLink, Code2, Palette, Smartphone } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { 
+  Github, 
+  Linkedin, 
+  Mail, 
+  Twitter,
+  Code2, 
+  Palette, 
+  Smartphone,
+  Layers,
+  Zap,
+  Globe,
+  Download,
+  Send
+} from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export default function Home() {
-  const projects = [
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
+  });
+
+  const stats = [
+    { label: "Experiencia", value: "5+" },
+    { label: "Proyectos", value: "50+" },
+    { label: "Clientes", value: "30+" }
+  ];
+
+  const services = [
     {
-      title: "Plataforma E-Commerce",
-      description: "Sistema completo de comercio electrónico con carrito, pagos y panel de administración.",
-      image: "/images/project-web-design.png",
-      tech: ["React", "TypeScript", "Tailwind"],
-      color: "bg-[#FFE500]"
+      icon: Code2,
+      title: "Desarrollo Web",
+      description: "Creación de sitios web modernos y responsivos con las últimas tecnologías"
     },
     {
-      title: "App Móvil Fitness",
-      description: "Aplicación responsive para seguimiento de ejercicios y nutrición con gráficos interactivos.",
-      image: "/images/project-app-dev.png",
-      tech: ["React Native", "Node.js", "MongoDB"],
-      color: "bg-[#FF006E]"
+      icon: Smartphone,
+      title: "Aplicaciones Móviles",
+      description: "Desarrollo de apps nativas y multiplataforma para iOS y Android"
     },
     {
-      title: "Dashboard Analytics",
-      description: "Panel de control con visualización de datos en tiempo real y reportes personalizados.",
-      image: "/images/project-dashboard.png",
-      tech: ["Vue.js", "D3.js", "Firebase"],
-      color: "bg-[#BFFF00]"
+      icon: Palette,
+      title: "UI/UX Design",
+      description: "Diseño de interfaces intuitivas y experiencias de usuario excepcionales"
+    },
+    {
+      icon: Layers,
+      title: "Frontend Development",
+      description: "Implementación de interfaces interactivas con React, Vue y Angular"
+    },
+    {
+      icon: Zap,
+      title: "Optimización",
+      description: "Mejora del rendimiento y velocidad de carga de aplicaciones web"
+    },
+    {
+      icon: Globe,
+      title: "Web Design",
+      description: "Diseño web profesional adaptado a las necesidades de tu negocio"
     }
   ];
 
-  const skills = [
-    { icon: Code2, name: "Desarrollo", items: ["React", "Vue", "TypeScript", "Next.js"] },
-    { icon: Palette, name: "Diseño", items: ["Tailwind", "Figma", "CSS3", "Responsive"] },
-    { icon: Smartphone, name: "Mobile", items: ["React Native", "PWA", "iOS", "Android"] }
+  const projects = [
+    {
+      title: "Hiking & Travel App",
+      category: "Mobile App",
+      image: "/images/project-hiking-app.png"
+    },
+    {
+      title: "Food Delivery App",
+      category: "Mobile App",
+      image: "/images/project-food-app.png"
+    },
+    {
+      title: "Smart Home Control",
+      category: "Mobile App",
+      image: "/images/project-smart-home.png"
+    },
+    {
+      title: "Travel Booking App",
+      category: "Web Design",
+      image: "/images/project-travel-app.png"
+    },
+    {
+      title: "Real Estate Platform",
+      category: "Web Design",
+      image: "/images/project-real-estate.png"
+    },
+    {
+      title: "E-Commerce Store",
+      category: "Web Design",
+      image: "/images/project-hiking-app.png"
+    }
   ];
+
+  const filters = ["All", "Mobile App", "Web Design", "Branding"];
+
+  const filteredProjects = activeFilter === "All" 
+    ? projects 
+    : projects.filter(p => p.category === activeFilter);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success("Mensaje enviado correctamente");
+    setFormData({ name: "", email: "", subject: "", message: "" });
+  };
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header/Navigation */}
-      <header className="border-b-4 border-foreground bg-card">
-        <div className="container py-6 flex justify-between items-center">
-          <h1 className="text-2xl font-bold">DEV.PORTFOLIO</h1>
-          <nav className="flex gap-4">
-            <Button 
-              variant="ghost" 
-              className="font-bold hover:bg-primary hover:text-primary-foreground transition-none"
-              onClick={() => document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              PROYECTOS
-            </Button>
-            <Button 
-              variant="ghost" 
-              className="font-bold hover:bg-primary hover:text-primary-foreground transition-none"
-              onClick={() => document.getElementById('habilidades')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              HABILIDADES
-            </Button>
-            <Button 
-              variant="ghost" 
-              className="font-bold hover:bg-primary hover:text-primary-foreground transition-none"
-              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              CONTACTO
-            </Button>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
+        <div className="container py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold">
+            <span className="text-primary">DEV</span>.PORTFOLIO
+          </h1>
+          <nav className="hidden md:flex gap-8">
+            <a href="#home" className="hover:text-primary transition-colors">Home</a>
+            <a href="#services" className="hover:text-primary transition-colors">Services</a>
+            <a href="#about" className="hover:text-primary transition-colors">About Us</a>
+            <a href="#portfolio" className="hover:text-primary transition-colors">Portfolio</a>
+            <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
           </nav>
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground neon-glow-hover">
+            Hire Me
+          </Button>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b-4 border-foreground">
-        <div className="container py-20 lg:py-32">
+      <section id="home" className="pt-32 pb-20 lg:pt-40 lg:pb-32">
+        <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8 z-10">
-              <div className="inline-block border-4 border-foreground bg-primary px-4 py-2 brutal-shadow-sm">
-                <p className="font-mono font-medium text-sm">DESARROLLADOR FRONT-END</p>
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <p className="text-muted-foreground text-lg">Hola, soy</p>
+                <h1 className="text-5xl lg:text-6xl font-bold">Gabriel Herrera</h1>
+                <h2 className="text-3xl lg:text-4xl font-semibold text-primary">
+                  UI/UX Designer & Software Developer
+                </h2>
               </div>
-              <h1 className="text-6xl lg:text-7xl font-bold leading-tight tracking-tight">
-                CREANDO
-                <br />
-                <span className="inline-block border-4 border-foreground bg-secondary px-4 mt-2">
-                  EXPERIENCIAS
-                </span>
-                <br />
-                DIGITALES
-              </h1>
-              <p className="text-xl leading-relaxed max-w-lg">
-                Especializado en construir interfaces web modernas, accesibles y de alto rendimiento que transforman ideas en productos digitales excepcionales.
+              
+              <p className="text-muted-foreground text-lg leading-relaxed max-w-xl">
+                Desarrollador front-end apasionado por crear experiencias digitales excepcionales. 
+                Especializado en React, TypeScript y diseño de interfaces modernas.
               </p>
-              <div className="flex gap-4 flex-wrap">
+
+              <div className="flex gap-4">
                 <Button 
-                  size="lg" 
-                  className="border-4 border-foreground bg-primary text-primary-foreground hover:bg-primary/90 brutal-shadow-hover font-bold text-lg px-8 transition-none"
-                  onClick={() => document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  VER PROYECTOS
-                </Button>
-                <Button 
-                  size="lg" 
+                  size="icon" 
                   variant="outline" 
-                  className="border-4 border-foreground bg-card hover:bg-muted brutal-shadow-hover font-bold text-lg px-8 transition-none"
-                  onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                  asChild
                 >
-                  CONTACTAR
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                    <Github className="h-5 w-5" />
+                  </a>
                 </Button>
+                <Button 
+                  size="icon" 
+                  variant="outline" 
+                  className="border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                  asChild
+                >
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                    <Linkedin className="h-5 w-5" />
+                  </a>
+                </Button>
+                <Button 
+                  size="icon" 
+                  variant="outline" 
+                  className="border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                  asChild
+                >
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+                    <Twitter className="h-5 w-5" />
+                  </a>
+                </Button>
+                <Button 
+                  size="icon" 
+                  variant="outline" 
+                  className="border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                  asChild
+                >
+                  <a href="mailto:dev@ejemplo.com">
+                    <Mail className="h-5 w-5" />
+                  </a>
+                </Button>
+              </div>
+
+              <div className="flex gap-8 pt-4">
+                {stats.map((stat, index) => (
+                  <div key={index}>
+                    <p className="text-3xl font-bold text-primary">{stat.value}</p>
+                    <p className="text-muted-foreground text-sm">{stat.label}</p>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:w-1/2">
-              <img 
-                src="/images/hero-abstract.png" 
-                alt="Abstract geometric design" 
-                className="w-full border-4 border-foreground brutal-shadow-lg"
-              />
+
+            <div className="flex justify-center lg:justify-end">
+              <div className="relative">
+                <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-primary neon-glow">
+                  <img 
+                    src="/images/profile-photo.jpg" 
+                    alt="Gabriel Herrera" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section id="proyectos" className="py-20 lg:py-32 border-b-4 border-foreground">
+      {/* Services Section */}
+      <section id="services" className="py-20 lg:py-32 bg-card/50">
         <div className="container">
-          <div className="mb-16">
-            <h2 className="text-5xl lg:text-6xl font-bold mb-4">PROYECTOS DESTACADOS</h2>
-            <div className="w-32 h-2 bg-primary border-2 border-foreground"></div>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Services</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Ofrezco una amplia gama de servicios de desarrollo web y diseño para ayudarte a alcanzar tus objetivos digitales.
+            </p>
           </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((service, index) => (
               <Card 
                 key={index}
-                className="border-4 border-foreground brutal-shadow overflow-hidden hover:brutal-shadow-hover transition-all duration-150 bg-card"
+                className="bg-card border-border p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
               >
-                <div className={`h-48 border-b-4 border-foreground ${project.color} flex items-center justify-center overflow-hidden`}>
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <service.icon className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Me Section */}
+      <section id="about" className="py-20 lg:py-32">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="relative">
+              <div className="w-full max-w-md mx-auto">
+                <img 
+                  src="/images/profile-photo.jpg" 
+                  alt="About me" 
+                  className="w-full rounded-2xl border-2 border-primary/30"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <h2 className="text-4xl lg:text-5xl font-bold">About Me</h2>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Soy un desarrollador front-end con más de 5 años de experiencia en la creación de aplicaciones web y móviles modernas. Mi pasión es transformar ideas complejas en interfaces simples e intuitivas que los usuarios adoran.
+              </p>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Trabajo con tecnologías como React, TypeScript, Next.js, Tailwind CSS y muchas más. Me especializo en crear experiencias de usuario excepcionales que combinan diseño atractivo con funcionalidad robusta.
+              </p>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Cuando no estoy programando, me gusta mantenerme actualizado con las últimas tendencias en desarrollo web, contribuir a proyectos de código abierto y compartir conocimientos con la comunidad.
+              </p>
+              <Button 
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground neon-glow-hover"
+              >
+                <Download className="mr-2 h-5 w-5" />
+                Download CV
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section */}
+      <section id="portfolio" className="py-20 lg:py-32 bg-card/50">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Portfolio</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
+              Explora algunos de mis proyectos más recientes y destacados.
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-4">
+              {filters.map((filter) => (
+                <Button
+                  key={filter}
+                  variant={activeFilter === filter ? "default" : "outline"}
+                  className={activeFilter === filter 
+                    ? "bg-primary hover:bg-primary/90 text-primary-foreground" 
+                    : "border-primary/50 hover:bg-primary/10"
+                  }
+                  onClick={() => setActiveFilter(filter)}
+                >
+                  {filter}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProjects.map((project, index) => (
+              <Card 
+                key={index}
+                className="bg-card border-border overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 group"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-secondary">
                   <img 
                     src={project.image} 
                     alt={project.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                 </div>
-                <div className="p-6 space-y-4">
-                  <h3 className="text-2xl font-bold">{project.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{project.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech, i) => (
-                      <span 
-                        key={i}
-                        className="font-mono text-sm border-2 border-foreground bg-muted px-3 py-1 font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <Button 
-                    variant="outline" 
-                    className="w-full border-4 border-foreground bg-card hover:bg-primary hover:text-primary-foreground font-bold transition-none mt-4"
-                  >
-                    VER DETALLES <ExternalLink className="ml-2 h-4 w-4" />
-                  </Button>
+                <div className="p-6">
+                  <p className="text-primary text-sm font-medium mb-2">{project.category}</p>
+                  <h3 className="text-xl font-semibold">{project.title}</h3>
                 </div>
               </Card>
             ))}
@@ -170,104 +340,114 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="habilidades" className="py-20 lg:py-32 bg-card border-b-4 border-foreground relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full opacity-10">
-          <img 
-            src="/images/skills-abstract.png" 
-            alt="Skills background" 
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="container relative z-10">
-          <div className="mb-16">
-            <h2 className="text-5xl lg:text-6xl font-bold mb-4">HABILIDADES</h2>
-            <div className="w-32 h-2 bg-secondary border-2 border-foreground"></div>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {skills.map((skill, index) => (
-              <div 
-                key={index}
-                className="border-4 border-foreground bg-background brutal-shadow p-8 space-y-6"
-              >
-                <div className="w-16 h-16 border-4 border-foreground bg-primary flex items-center justify-center brutal-shadow-sm">
-                  <skill.icon className="w-8 h-8" />
-                </div>
-                <h3 className="text-3xl font-bold">{skill.name}</h3>
-                <ul className="space-y-3">
-                  {skill.items.map((item, i) => (
-                    <li key={i} className="flex items-center gap-3">
-                      <div className="w-3 h-3 bg-foreground"></div>
-                      <span className="text-lg font-medium">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Contact Section */}
-      <section id="contacto" className="py-20 lg:py-32">
+      <section id="contact" className="py-20 lg:py-32">
         <div className="container">
-          <div className="max-w-3xl mx-auto">
-            <div className="border-4 border-foreground bg-card brutal-shadow-lg p-12 space-y-8">
-              <div>
-                <h2 className="text-5xl lg:text-6xl font-bold mb-4">HABLEMOS</h2>
-                <div className="w-32 h-2 bg-destructive border-2 border-foreground"></div>
-              </div>
-              
-              <p className="text-xl leading-relaxed">
-                ¿Tienes un proyecto en mente? Estoy disponible para colaboraciones y nuevas oportunidades. Conectemos y construyamos algo increíble juntos.
-              </p>
+          <div className="text-center mb-12">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Contact Me</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              ¿Tienes un proyecto en mente? No dudes en contactarme. Estoy disponible para nuevas oportunidades.
+            </p>
+          </div>
 
-              <div className="grid sm:grid-cols-3 gap-4">
+          <div className="max-w-2xl mx-auto">
+            <Card className="bg-card border-border p-8">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">Nombre</label>
+                    <Input 
+                      placeholder="Tu nombre"
+                      value={formData.name}
+                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      required
+                      className="bg-secondary border-border"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">Email</label>
+                    <Input 
+                      type="email"
+                      placeholder="tu@email.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      required
+                      className="bg-secondary border-border"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Asunto</label>
+                  <Input 
+                    placeholder="Asunto del mensaje"
+                    value={formData.subject}
+                    onChange={(e) => setFormData({...formData, subject: e.target.value})}
+                    required
+                    className="bg-secondary border-border"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Mensaje</label>
+                  <Textarea 
+                    placeholder="Escribe tu mensaje aquí..."
+                    rows={6}
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    required
+                    className="bg-secondary border-border resize-none"
+                  />
+                </div>
                 <Button 
+                  type="submit"
                   size="lg"
-                  className="border-4 border-foreground bg-primary text-primary-foreground hover:bg-primary/90 brutal-shadow-hover font-bold transition-none"
-                  asChild
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground neon-glow-hover"
                 >
-                  <a href="mailto:dev@ejemplo.com">
-                    <Mail className="mr-2 h-5 w-5" />
-                    EMAIL
-                  </a>
+                  <Send className="mr-2 h-5 w-5" />
+                  Send Message
                 </Button>
-                <Button 
-                  size="lg"
-                  variant="outline"
-                  className="border-4 border-foreground bg-card hover:bg-muted brutal-shadow-hover font-bold transition-none"
-                  asChild
-                >
-                  <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                    <Github className="mr-2 h-5 w-5" />
-                    GITHUB
-                  </a>
-                </Button>
-                <Button 
-                  size="lg"
-                  variant="outline"
-                  className="border-4 border-foreground bg-card hover:bg-muted brutal-shadow-hover font-bold transition-none"
-                  asChild
-                >
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                    <Linkedin className="mr-2 h-5 w-5" />
-                    LINKEDIN
-                  </a>
-                </Button>
-              </div>
-            </div>
+              </form>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t-4 border-foreground bg-foreground text-background py-8">
+      <footer className="border-t border-border py-8">
         <div className="container">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="font-bold text-lg">© 2026 DEV.PORTFOLIO</p>
-            <p className="font-medium">Diseñado y desarrollado con pasión</p>
+            <p className="text-muted-foreground">© 2026 Gabriel Herrera. All rights reserved.</p>
+            <div className="flex gap-4">
+              <Button 
+                size="icon" 
+                variant="ghost" 
+                className="hover:text-primary"
+                asChild
+              >
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                  <Github className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button 
+                size="icon" 
+                variant="ghost" 
+                className="hover:text-primary"
+                asChild
+              >
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button 
+                size="icon" 
+                variant="ghost" 
+                className="hover:text-primary"
+                asChild
+              >
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+                  <Twitter className="h-5 w-5" />
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-/*
+/**
  * Dark Portfolio Design with Neon Pink Theme
  * - Dark background (#0a0a0a)
  * - Neon pink primary color (#FF10F0)
@@ -8,118 +8,65 @@
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { 
+  Github, 
+  Linkedin, 
+  Mail, 
+  Twitter,
   Code2, 
   Palette, 
+  Smartphone,
   Layers,
   Zap,
   Globe,
-  Download
+  Download,
+  Send
 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function Home() {
   const [activeFilter, setActiveFilter] = useState("All");
-  const [language, setLanguage] = useState("es");
 
-  const translations = {
-    es: {
-      hello: "Hola, soy",
-      title: "Diseñador UI/UX & Desarrollador",
-      description: "Desarrollador front-end especializado en crear experiencias digitales modernas con React y TypeScript.",
-      experience: "Experiencia",
-      projects: "Proyectos",
-      clients: "Clientes",
-      services: "Servicios",
-      servicesDesc: "Ofrezco servicios de desarrollo web y diseño para alcanzar tus objetivos digitales.",
-      webDev: "Desarrollo Web",
-      webDevDesc: "Sitios web modernos y responsivos",
-      uiux: "UI/UX Design",
-      uiuxDesc: "Interfaces intuitivas y experiencias excepcionales",
-      frontend: "Frontend Development",
-      frontendDesc: "Interfaces interactivas con React, Vue y Angular",
-      optimization: "Optimización",
-      optimizationDesc: "Mejora de rendimiento y velocidad",
-      webDesign: "Web Design",
-      webDesignDesc: "Diseño web profesional y adaptado",
-      aboutMe: "Sobre Mí",
-      aboutDesc: "Soy un desarrollador front-end con 5+ años de experiencia creando aplicaciones web y móviles modernas. Mi pasión es transformar ideas complejas en interfaces simples e intuitivas. Trabajo con React, TypeScript, Next.js y Tailwind CSS.",
-      downloadCV: "Descargar CV",
-      portfolio: "Portafolio",
-      portfolioDesc: "Explora mis proyectos recientes y destacados.",
-      all: "Todos",
-      mobileApp: "App Móvil",
-      webDesignFilter: "Web Design",
-      branding: "Branding",
-      contact: "Contactame",
-      copyright: "© 2026 Camilo Rios. Todos los derechos reservados."
-    },
-    en: {
-      hello: "Hello, I'm",
-      title: "UI/UX Designer & Developer",
-      description: "Front-end developer specialized in creating modern digital experiences with React and TypeScript.",
-      experience: "Experience",
-      projects: "Projects",
-      clients: "Clients",
-      services: "Services",
-      servicesDesc: "I offer web development and design services to achieve your digital goals.",
-      webDev: "Web Development",
-      webDevDesc: "Modern and responsive websites",
-      uiux: "UI/UX Design",
-      uiuxDesc: "Intuitive interfaces and exceptional experiences",
-      frontend: "Frontend Development",
-      frontendDesc: "Interactive interfaces with React, Vue and Angular",
-      optimization: "Optimization",
-      optimizationDesc: "Performance and speed improvement",
-      webDesign: "Web Design",
-      webDesignDesc: "Professional and tailored web design",
-      aboutMe: "About Me",
-      aboutDesc: "I'm a front-end developer with 5+ years of experience creating modern web and mobile applications. My passion is transforming complex ideas into simple and intuitive interfaces. I work with React, TypeScript, Next.js and Tailwind CSS.",
-      downloadCV: "Download CV",
-      portfolio: "Portfolio",
-      portfolioDesc: "Explore my recent and featured projects.",
-      all: "All",
-      mobileApp: "Mobile App",
-      webDesignFilter: "Web Design",
-      branding: "Branding",
-      contact: "Contact Me",
-      copyright: "© 2026 Camilo Rios. All rights reserved."
-    }
-  };
-
-  const t = translations[language as keyof typeof translations];
 
   const stats = [
-    { label: t.experience, value: "5+" },
-    { label: t.projects, value: "50+" },
-    { label: t.clients, value: "30+" }
+    { label: "Experiencia", value: "5+" },
+    { label: "Proyectos", value: "50+" },
+    { label: "Clientes", value: "30+" }
   ];
 
   const services = [
     {
       icon: Code2,
-      title: t.webDev,
-      description: t.webDevDesc
+      title: "Desarrollo Web",
+      description: "Creación de sitios web modernos y responsivos con las últimas tecnologías"
+    },
+    {
+      icon: Smartphone,
+      title: "Aplicaciones Móviles",
+      description: "Desarrollo de apps nativas y multiplataforma para iOS y Android"
     },
     {
       icon: Palette,
-      title: t.uiux,
-      description: t.uiuxDesc
+      title: "UI/UX Design",
+      description: "Diseño de interfaces intuitivas y experiencias de usuario excepcionales"
     },
     {
       icon: Layers,
-      title: t.frontend,
-      description: t.frontendDesc
+      title: "Frontend Development",
+      description: "Implementación de interfaces interactivas con React, Vue y Angular"
     },
     {
       icon: Zap,
-      title: t.optimization,
-      description: t.optimizationDesc
+      title: "Optimización",
+      description: "Mejora del rendimiento y velocidad de carga de aplicaciones web"
     },
     {
       icon: Globe,
-      title: t.webDesign,
-      description: t.webDesignDesc
+      title: "Web Design",
+      description: "Diseño web profesional adaptado a las necesidades de tu negocio"
     }
   ];
 
@@ -133,6 +80,11 @@ export default function Home() {
       title: "Food Delivery App",
       category: "Mobile App",
       image: "/images/project-food-app.png"
+    },
+    {
+      title: "Smart Home Control",
+      category: "Mobile App",
+      image: "/images/project-smart-home.png"
     },
     {
       title: "Travel Booking App",
@@ -151,11 +103,13 @@ export default function Home() {
     }
   ];
 
-  const filters = [t.all, t.mobileApp, t.webDesignFilter, t.branding];
+  const filters = ["All", "Mobile App", "Web Design", "Branding"];
 
-  const filteredProjects = activeFilter === t.all
+  const filteredProjects = activeFilter === "All" 
     ? projects 
     : projects.filter(p => p.category === activeFilter);
+
+
 
   return (
     <div className="min-h-screen bg-background">
@@ -163,37 +117,15 @@ export default function Home() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
         <div className="container py-4 flex justify-between items-center">
           <h1 className="text-2xl font-bold">
-            <span className="text-white">camilo</span><span className="text-primary">.psd</span>
+            <span className="text-primary">DEV</span>.PORTFOLIO
           </h1>
-          
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#home" className="text-foreground hover:text-primary transition">Home</a>
-            <a href="#services" className="text-foreground hover:text-primary transition">{t.services}</a>
-            <a href="#about" className="text-foreground hover:text-primary transition">{t.aboutMe}</a>
-            <a href="#portfolio" className="text-foreground hover:text-primary transition">{t.portfolio}</a>
-            <a href="#contact" className="text-foreground hover:text-primary transition">{t.contact}</a>
-            
-            {/* Language Selector */}
-            <div className="flex gap-2 ml-4">
-              <Button
-                size="sm"
-                variant={language === "es" ? "default" : "outline"}
-                onClick={() => setLanguage("es")}
-                className="w-10"
-              >
-                ES
-              </Button>
-              <Button
-                size="sm"
-                variant={language === "en" ? "default" : "outline"}
-                onClick={() => setLanguage("en")}
-                className="w-10"
-              >
-                EN
-              </Button>
-            </div>
+          <nav className="hidden md:flex gap-8">
+            <a href="#home" className="hover:text-primary transition-colors">Home</a>
+            <a href="#services" className="hover:text-primary transition-colors">Services</a>
+            <a href="#about" className="hover:text-primary transition-colors">About Us</a>
+            <a href="#portfolio" className="hover:text-primary transition-colors">Portfolio</a>
+            <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
           </nav>
-
           <Button className="bg-primary hover:bg-primary/90 text-primary-foreground neon-glow-hover">
             Hire Me
           </Button>
@@ -203,38 +135,83 @@ export default function Home() {
       {/* Hero Section */}
       <section id="home" className="pt-32 pb-20 lg:pt-40 lg:pb-32">
         <div className="container">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-muted-foreground mb-4">{t.hello}</p>
-              <h2 className="text-5xl lg:text-6xl font-bold mb-4">Camilo Rios</h2>
-              <h3 className="text-3xl lg:text-4xl font-bold text-primary mb-6">{t.title}</h3>
-              <p className="text-muted-foreground text-lg mb-8 max-w-lg">
-                {t.description}
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <p className="text-muted-foreground text-lg">Hola, soy</p>
+                <h1 className="text-5xl lg:text-6xl font-bold">Gabriel Herrera</h1>
+                <h2 className="text-3xl lg:text-4xl font-semibold text-primary">
+                  UI/UX Designer & Software Developer
+                </h2>
+              </div>
+              
+              <p className="text-muted-foreground text-lg leading-relaxed max-w-xl">
+                Desarrollador front-end apasionado por crear experiencias digitales excepcionales. 
+                Especializado en React, TypeScript y diseño de interfaces modernas.
               </p>
 
-              <div className="flex gap-4 mb-12">
-                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground neon-glow-hover">
-                  {t.downloadCV}
+              <div className="flex gap-4">
+                <Button 
+                  size="icon" 
+                  variant="outline" 
+                  className="border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                  asChild
+                >
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                    <Github className="h-5 w-5" />
+                  </a>
+                </Button>
+                <Button 
+                  size="icon" 
+                  variant="outline" 
+                  className="border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                  asChild
+                >
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                    <Linkedin className="h-5 w-5" />
+                  </a>
+                </Button>
+                <Button 
+                  size="icon" 
+                  variant="outline" 
+                  className="border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                  asChild
+                >
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+                    <Twitter className="h-5 w-5" />
+                  </a>
+                </Button>
+                <Button 
+                  size="icon" 
+                  variant="outline" 
+                  className="border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                  asChild
+                >
+                  <a href="mailto:dev@ejemplo.com">
+                    <Mail className="h-5 w-5" />
+                  </a>
                 </Button>
               </div>
 
-              <div className="flex gap-8">
-                {stats.map((stat, i) => (
-                  <div key={i}>
+              <div className="flex gap-8 pt-4">
+                {stats.map((stat, index) => (
+                  <div key={index}>
                     <p className="text-3xl font-bold text-primary">{stat.value}</p>
-                    <p className="text-muted-foreground">{stat.label}</p>
+                    <p className="text-muted-foreground text-sm">{stat.label}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex justify-center">
-              <div className="w-80 h-80 rounded-full border-4 border-primary overflow-hidden shadow-2xl neon-glow">
-                <img 
-                  src="/images/profile.jpg" 
-                  alt="Camilo Rios" 
-                  className="w-full h-full object-cover"
-                />
+            <div className="flex justify-center lg:justify-end">
+              <div className="relative">
+                <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-primary neon-glow">
+                  <img 
+                    src="/images/profile-photo.jpg" 
+                    alt="Gabriel Herrera" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -245,45 +222,60 @@ export default function Home() {
       <section id="services" className="py-20 lg:py-32 bg-card/50">
         <div className="container">
           <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">{t.services}</h2>
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Services</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              {t.servicesDesc}
+              Ofrezco una amplia gama de servicios de desarrollo web y diseño para ayudarte a alcanzar tus objetivos digitales.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, i) => {
-              const Icon = service.icon;
-              return (
-                <Card key={i} className="bg-card border-border p-6 hover:border-primary/50 transition group cursor-pointer">
-                  <Icon className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition" />
-                  <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-                  <p className="text-muted-foreground text-sm">{service.description}</p>
-                </Card>
-              );
-            })}
+            {services.map((service, index) => (
+              <Card 
+                key={index}
+                className="bg-card border-border p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
+              >
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <service.icon className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* About Section */}
+      {/* About Me Section */}
       <section id="about" className="py-20 lg:py-32">
         <div className="container">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <img 
-                src="/images/profile.jpg" 
-                alt="Camilo Rios" 
-                className="rounded-lg w-full"
-              />
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="relative">
+              <div className="w-full max-w-md mx-auto">
+                <img 
+                  src="/images/profile-photo.jpg" 
+                  alt="About me" 
+                  className="w-full rounded-2xl border-2 border-primary/30"
+                />
+              </div>
             </div>
-            <div>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-6">{t.aboutMe}</h2>
-              <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-                {t.aboutDesc}
+
+            <div className="space-y-6">
+              <h2 className="text-4xl lg:text-5xl font-bold">About Me</h2>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Soy un desarrollador front-end con más de 5 años de experiencia en la creación de aplicaciones web y móviles modernas. Mi pasión es transformar ideas complejas en interfaces simples e intuitivas que los usuarios adoran.
               </p>
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground neon-glow-hover">
-                {t.downloadCV}
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Trabajo con tecnologías como React, TypeScript, Next.js, Tailwind CSS y muchas más. Me especializo en crear experiencias de usuario excepcionales que combinan diseño atractivo con funcionalidad robusta.
+              </p>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Cuando no estoy programando, me gusta mantenerme actualizado con las últimas tendencias en desarrollo web, contribuir a proyectos de código abierto y compartir conocimientos con la comunidad.
+              </p>
+              <Button 
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground neon-glow-hover"
+              >
+                <Download className="mr-2 h-5 w-5" />
+                Download CV
               </Button>
             </div>
           </div>
@@ -294,38 +286,44 @@ export default function Home() {
       <section id="portfolio" className="py-20 lg:py-32 bg-card/50">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">{t.portfolio}</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              {t.portfolioDesc}
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Portfolio</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
+              Explora algunos de mis proyectos más recientes y destacados.
             </p>
+
+            <div className="flex flex-wrap justify-center gap-4">
+              {filters.map((filter) => (
+                <Button
+                  key={filter}
+                  variant={activeFilter === filter ? "default" : "outline"}
+                  className={activeFilter === filter 
+                    ? "bg-primary hover:bg-primary/90 text-primary-foreground" 
+                    : "border-primary/50 hover:bg-primary/10"
+                  }
+                  onClick={() => setActiveFilter(filter)}
+                >
+                  {filter}
+                </Button>
+              ))}
+            </div>
           </div>
 
-          <div className="flex justify-center gap-4 mb-12 flex-wrap">
-            {filters.map((filter) => (
-              <Button
-                key={filter}
-                variant={activeFilter === filter ? "default" : "outline"}
-                onClick={() => setActiveFilter(filter)}
-                className={activeFilter === filter ? "bg-primary hover:bg-primary/90 text-primary-foreground" : ""}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProjects.map((project, index) => (
+              <Card 
+                key={index}
+                className="bg-card border-border overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 group"
               >
-                {filter}
-              </Button>
-            ))}
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map((project, i) => (
-              <Card key={i} className="bg-card border-border overflow-hidden hover:border-primary/50 transition group cursor-pointer">
-                <div className="aspect-video overflow-hidden bg-secondary">
+                <div className="aspect-[4/3] overflow-hidden bg-secondary">
                   <img 
                     src={project.image} 
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                 </div>
                 <div className="p-6">
-                  <p className="text-primary text-sm font-semibold mb-2">{project.category}</p>
-                  <h3 className="text-xl font-bold">{project.title}</h3>
+                  <p className="text-primary text-sm font-medium mb-2">{project.category}</p>
+                  <h3 className="text-xl font-semibold">{project.title}</h3>
                 </div>
               </Card>
             ))}
@@ -382,7 +380,7 @@ export default function Home() {
             <div className="contact-card-glow rounded-lg">
               <div className="contact-card-inner">
               <div className="flex flex-col items-center justify-center space-y-8">
-                <h2 className="text-4xl lg:text-5xl font-bold text-center">{t.contact}</h2>
+                <h2 className="text-4xl lg:text-5xl font-bold text-center">Contactame</h2>
                 
                 <div className="flex gap-8">
                   <Button 
@@ -403,9 +401,7 @@ export default function Home() {
                     asChild
                   >
                     <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                      <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                      </svg>
+                      <Github className="w-8 h-8" />
                     </a>
                   </Button>
                   
@@ -431,8 +427,9 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-border py-8">
         <div className="container">
-          <div className="flex justify-center items-center">
-            <p className="text-muted-foreground">{t.copyright}</p>
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-muted-foreground">© 2026 Gabriel Herrera. All rights reserved.</p>
+
           </div>
         </div>
       </footer>

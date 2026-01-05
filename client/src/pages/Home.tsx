@@ -336,59 +336,49 @@ export default function Home() {
         <div className="container">
           <div className="max-w-2xl mx-auto">
             <style>{`
-              @keyframes neon-border-rotate {
+              @keyframes neon-rotate {
                 0% {
-                  background: linear-gradient(90deg, #FF10F0 0%, transparent 50%, transparent 100%);
-                  background-position: 0% center;
-                }
-                25% {
-                  background: linear-gradient(180deg, #FF10F0 0%, transparent 50%, transparent 100%);
-                  background-position: 0% center;
-                }
-                50% {
-                  background: linear-gradient(270deg, #FF10F0 0%, transparent 50%, transparent 100%);
-                  background-position: 0% center;
-                }
-                75% {
-                  background: linear-gradient(0deg, #FF10F0 0%, transparent 50%, transparent 100%);
                   background-position: 0% center;
                 }
                 100% {
-                  background: linear-gradient(90deg, #FF10F0 0%, transparent 50%, transparent 100%);
-                  background-position: 0% center;
+                  background-position: 360deg center;
                 }
               }
               
               .contact-card-glow {
                 position: relative;
-                background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
-                            linear-gradient(90deg, transparent, #FF10F0, transparent) border-box;
-                border: 2px solid transparent;
-                transition: all 0.3s ease;
+                padding: 2px;
               }
               
-              .contact-card-glow:hover {
-                animation: neon-border-rotate 3s linear infinite;
-                box-shadow: 0 0 20px rgba(255, 16, 240, 0.5),
-                            inset 0 0 20px rgba(255, 16, 240, 0.1);
+              .contact-card-glow::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: 0.5rem;
+                padding: 2px;
+                background: conic-gradient(from 0deg, #FF10F0, #FF69B4, #FF10F0);
+                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                mask-composite: exclude;
+                opacity: 0;
+                transition: opacity 0.3s ease;
               }
               
               .contact-card-glow:hover::before {
-                content: '';
-                position: absolute;
-                top: -2px;
-                left: -2px;
-                right: -2px;
-                bottom: -2px;
-                background: conic-gradient(from 0deg, #FF10F0, transparent);
-                border-radius: inherit;
-                opacity: 0.5;
-                animation: neon-border-rotate 3s linear infinite;
-                z-index: -1;
+                opacity: 1;
+                animation: neon-rotate 3s linear infinite;
+              }
+              
+              .contact-card-inner {
+                position: relative;
+                background: #1a1a1a;
+                border-radius: 0.5rem;
+                padding: 3rem;
               }
             `}</style>
             
-            <div className="contact-card-glow rounded-lg p-12 bg-card border-2 border-primary/20 hover:border-primary/40 transition-all duration-300">
+            <div className="contact-card-glow rounded-lg">
+              <div className="contact-card-inner">
               <div className="flex flex-col items-center justify-center space-y-8">
                 <h2 className="text-4xl lg:text-5xl font-bold text-center">Contactame</h2>
                 
@@ -429,6 +419,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            </div>
           </div>
         </div>
       </section>
@@ -438,38 +429,7 @@ export default function Home() {
         <div className="container">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-muted-foreground">© 2026 Gabriel Herrera. All rights reserved.</p>
-            <div className="flex gap-4">
-              <Button 
-                size="icon" 
-                variant="ghost" 
-                className="hover:text-primary"
-                asChild
-              >
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                  <Github className="h-5 w-5" />
-                </a>
-              </Button>
-              <Button 
-                size="icon" 
-                variant="ghost" 
-                className="hover:text-primary"
-                asChild
-              >
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                  <Linkedin className="h-5 w-5" />
-                </a>
-              </Button>
-              <Button 
-                size="icon" 
-                variant="ghost" 
-                className="hover:text-primary"
-                asChild
-              >
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
-                  <Twitter className="h-5 w-5" />
-                </a>
-              </Button>
-            </div>
+
           </div>
         </div>
       </footer>

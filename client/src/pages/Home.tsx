@@ -344,7 +344,7 @@ export default function Home() {
       <section id="contact" className="py-20 lg:py-32">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Contact Me</h2>
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Contactame</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               ¿Tienes un proyecto en mente? No dudes en contactarme. Estoy disponible para nuevas oportunidades.
             </p>
